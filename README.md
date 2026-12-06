@@ -89,7 +89,9 @@
 2. Выберите папку и версию, по умолчанию стоит последняя.
 3. Дальше обновления приходят сами: программа предлагает их при запуске и проверяет подпись каждого.
 
-Установщик пока без подписи разработчика, поэтому Windows может показать предупреждение SmartScreen. Чтобы продолжить, нажмите «Подробнее» и «Выполнить в любом случае».
+Установщик без цифровой подписи Windows, поэтому SmartScreen может показать предупреждение. Чтобы продолжить, нажмите «Подробнее» и «Выполнить в любом случае».
+
+Подписи нет и пока не будет. Сертификат для частного лица стоит около 170 € в год и продлевается каждый год, а Efirra бесплатная и денег не приносит: такая подписка не окупается. К тому же даже с ней SmartScreen ещё долго предупреждает новую программу, пока не накопится «репутация». Подлинность обновлений проверяется своей подписью, о ней ниже.
 
 **Требования:** Windows 10 или 11, 64 бита. Видеокарта NVIDIA, AMD или Intel для кодирования (без неё — на процессоре). Microsoft Edge WebView2 установщик поставит сам, если его нет.
 
@@ -98,14 +100,21 @@
 Efirra развивается быстро: новая версия выходит раз в несколько дней, список изменений — в «Справка → Что нового» и в [выпусках](https://github.com/Baamich/Efirra-releases/releases). Сейчас в работе:
 
 - название и категория эфира для YouTube и PartyWatcher (Twitch и VK уже есть);
-- подпись установщика, чтобы Windows не предупреждала при установке;
 - больше проверки на видеокартах AMD и Intel.
 
 Это ранняя версия. Основная проверка идёт на Windows 10 с видеокартой NVIDIA. Если что-то не работает, приложите файл из «Справка → Открыть папку с логами» к [issue](https://github.com/Baamich/Efirra-releases/issues).
 
-## Приватность
+## Приватность и безопасность
 
-Телеметрии нет. Ключи эфира и входы на площадки хранятся только на вашем компьютере, в хранилище Windows, и идут напрямую на площадки. Логи никуда не отправляются сами.
+Полный список того, куда и зачем ходит программа, где лежат ключи и что пишется в журналы, — в документации: «Справка → Документация → Вывод и защита → Приватность и сеть». Коротко:
+
+- **Телеметрии, рекламы и своего сервера нет.** Программа ходит только туда, что вы включили сами: на площадки, в GitHub за обновлениями и модами, к сайтам ваших страниц. Подбор битрейта по кнопке отправляет нули на `speed.cloudflare.com`.
+- **Ключи эфира и входы на площадки** — только в хранилище Windows (Диспетчер учётных данных, записи `Efirra/…`) и идут напрямую на площадки. В профилях и настройках их нет.
+- **Журналы** лежат рядом с программой, без ключей, токенов и заголовков окон, и сами никуда не отправляются.
+- **Обновления подписаны** ключом ed25519, который хранится у разработчика, а не на GitHub. Программа проверяет подпись описания выпуска, а затем сумму SHA-256 скачанного архива: подменённый файл не установится.
+- **Галочку «Проверен» и отметку «Официальный»** у модов подтверждает отдельная подпись разработчика: подделать её в каталоге нельзя, даже получив доступ к репозиторию модов.
+- **Скрипты модов** работают в песочнице Lua без файлов, сети и ключей, только с разрешениями, которые вы дали. Время каждого вызова ограничено и внутри `pcall` и сопрограмм, память — 32 МБ, слишком дорогие шаблоны строк не запускаются.
+- **Панели модов** открываются в своём браузере, без ваших входов на сайты. Работает только код самой страницы (ни чужих скриптов, ни `eval`), сеть — только `https`, а `127.0.0.1` и устройства домашней сети им недоступны.
 
 ## Лицензии
 
@@ -204,7 +213,9 @@ Measured on 18 November 2026, Efirra 0.6.4 and OBS 32.1.2 on the same laptop (In
 2. Choose a folder and a version. The latest one is selected by default.
 3. Updates are offered at launch, and each one has its signature checked.
 
-The installer has no developer signature yet, so Windows may show a SmartScreen warning. To continue, choose "More info" and "Run anyway".
+The installer has no Windows code signature, so SmartScreen may show a warning. To continue, choose "More info" and "Run anyway".
+
+There is no signature, and there will not be one for now. A certificate for a private person costs about €170 a year and has to be renewed every year, while Efirra is free and earns nothing: such a subscription does not pay off. Even with one, SmartScreen keeps warning about a new app until it builds up "reputation". Updates are checked with a signature of their own, see below.
 
 **Requirements:** 64-bit Windows 10 or 11. An NVIDIA, AMD or Intel graphics card for encoding (without one, the CPU encodes). The installer adds Microsoft Edge WebView2 if it is missing.
 
@@ -213,14 +224,21 @@ The installer has no developer signature yet, so Windows may show a SmartScreen 
 Efirra moves fast: a new version comes out every few days, and the changes are in Help → What's new and in the [releases](https://github.com/Baamich/Efirra-releases/releases). In progress now:
 
 - stream title and category for YouTube and PartyWatcher (Twitch and VK are already there);
-- a signed installer, so Windows does not warn during install;
 - more testing on AMD and Intel graphics cards.
 
 This is an early version, tested mainly on Windows 10 with an NVIDIA graphics card. If something does not work, attach the file from Help → Open the logs folder to an [issue](https://github.com/Baamich/Efirra-releases/issues).
 
-### Privacy
+### Privacy and security
 
-There is no telemetry. Stream keys and platform sign-ins stay on your computer, in the Windows store, and go straight to the platforms. Logs are never sent anywhere by themselves.
+The full list of where the app connects and why, where keys are kept and what goes into the logs is in the documentation: Help → Documentation → Output and protection → Privacy and network. In short:
+
+- **No telemetry, no ads and no server of our own.** The app connects only where you turned it on: to platforms, to GitHub for updates and mods, to the sites of your pages. Find a bitrate sends zeros to `speed.cloudflare.com`, only on the button.
+- **Stream keys and platform sign-ins** stay in the Windows store (Credential Manager, entries `Efirra/…`) and go straight to the platforms. They are not in profiles or settings.
+- **Logs** stay next to the program, without keys, tokens or window titles, and are never sent anywhere by themselves.
+- **Updates are signed** with an ed25519 key that the developer keeps, not GitHub. The app checks the signature of the release description and then the SHA-256 of the downloaded archive: a swapped file will not install.
+- **The Checked and Official marks** of mods are confirmed by a separate signature of the developer: they cannot be faked in the catalog, even with access to the mods repository.
+- **Mod scripts** run in a Lua sandbox with no files, network or keys, and only with the permissions you gave. Each call's time is limited inside `pcall` and coroutines too, memory is capped at 32 MB, and string patterns that are too expensive do not run.
+- **Mod panels** open in their own browser, without your site sign-ins. Only the page's own code runs (no scripts from elsewhere, no `eval`), the network is `https` only, and `127.0.0.1` and home network devices are closed to them.
 
 ### Licenses
 
