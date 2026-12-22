@@ -8,7 +8,7 @@
 
 ## Зачем ещё одна программа для эфиров
 
-- **Бережно к компьютеру.** Кадр от захвата до кодировщика не покидает видеокарту, страницы в неактивных сценах засыпают, а сама программа занимает 32 МБ против 461 МБ у OBS.
+- **Бережно к компьютеру.** Кадр от захвата до кодировщика не покидает видеокарту, страницы в неактивных сценах засыпают, а сама программа занимает 43 МБ против 588 МБ у OBS.
 - **Всё нужное уже внутри.** Несколько площадок сразу, общий чат, алерты, защита личного в кадре, виртуальный микрофон с фильтрами — без плагинов и отдельных программ.
 - **Переезд из OBS за пару минут.** Импорт сцен, источников, фильтров, переходов, браузерных панелей и настроек. Окно импорта заранее показывает, что не перенесётся и почему.
 - **Выглядит так, как хочешь.** Тринадцать готовых стилей, а свой собирается в настройках, словами через ИИ или приходит модом.
@@ -16,20 +16,23 @@
 
 ## Сравнение с OBS
 
-Замер 18 ноября 2026, Efirra 0.6.4 и OBS 32.1.2 на одном ноутбуке (Intel i5-10500H, RTX 3050 Laptop, монитор 1080p 120 Гц). Обе программы с чистыми настройками, кадр 1920×1080 60 к/с, запись NVENC 6000 кбит/с, одна и та же сцена. Процессор — вся программа вместе с её браузером, в процентах от всех ядер, как в диспетчере задач.
+Замер 22 декабря 2026, Efirra 0.11.3 и OBS 33.0.3 на одном ноутбуке (Intel i5-10500H, RTX 3050 Laptop, монитор 1080p 120 Гц). Обе программы с чистыми настройками, кадр 1920×1080 60 к/с, запись NVENC 6000 кбит/с, одна и та же сцена. Процессор — вся программа вместе с её браузером, в процентах от всех ядер, как в диспетчере задач.
 
 | Сцена | Процессор, Efirra / OBS | Своя память, Efirra / OBS |
 |---|---|---|
-| Открыта, ничего не пишется | 0,4% / 0,5% | 293 / 203 МБ |
-| Запись: экран и надпись | **0,6% / 1,0%** | 558 / 528 МБ |
-| Обычный стрим: экран, надпись, 3 виджета | 1,3% / 1,1% | **771 / 820 МБ** |
-| 8 виджетов с непрерывной анимацией | 8,5% / 8,5% | **926 / 1050 МБ** |
-| Размер программы | **32 / 461 МБ** | |
+| Открыта, ничего не пишется | 0,5% / 0,5% | 349 / 188 МБ |
+| Запись: экран и надпись | 0,7% / 0,9% | 599 / 502 МБ |
+| Обычный стрим: экран, надпись, 3 виджета | 1,1% / 1,0% | **792 / 866 МБ** |
+| 8 виджетов с непрерывной анимацией | 9,5% / 9,6% | **956 / 1096 МБ** |
+| Те же 8 виджетов, но не в эфире | 0,9% / 1,1% | **784 / 856 МБ** |
+| Размер программы | **43 / 588 МБ** | |
 
-- Видеокарта занята меньше: 27% против 38% на обычной сцене, 24% против 28% на сцене с анимацией.
+- По процессору программы вровень. Без виджетов OBS берёт меньше памяти: интерфейс Efirra — это страница, и ей нужен свой браузер. С виджетами меньше памяти уже у Efirra.
+- Видеокарта на обычной сцене занята одинаково, около 30%. На сцене с анимацией у Efirra меньше: 27% против 31%.
+- За время замера ни одна из программ не потеряла кадров.
 - Виджеты в сценах, которых нет в эфире, у Efirra засыпают и почти ничего не тратят.
 - Страницы рисуют ровно 60 кадров в секунду, как нужно эфиру, даже на мониторе 120 Гц и выше.
-- Разница в десятые доли процента — в пределах разброса между замерами: одна и та же сборка от прогона к прогону даёт ±0,3%.
+- Разница в десятые доли процента — в пределах разброса между замерами: одна и та же сборка от прогона к прогону даёт ±0,3%, а на сцене с анимацией до ±0,5%.
 - Цифры одного компьютера. На видеокартах AMD и Intel они могут отличаться.
 
 ## Что умеет
@@ -39,12 +42,12 @@
 - Вход через площадку вместо копирования ключа. Ключи хранятся в защищённом хранилище Windows. Все входы — на одной вкладке «Подключения».
 - Панель **Об эфире**: название, категория и метки сразу на Twitch и VK Видео Live, без их сайтов. В поиске категории видны обложка и сколько человек её сейчас смотрит.
 - **Уведомления о начале эфира**: кадр, название и ссылки уходят в твой Telegram и на сервер Discord. Через твоего бота и вебхук, без нашего сервера.
-- Свои кодировщики NVENC, AMF и Windows, без FFmpeg. Автобитрейт при плохой сети, задержка эфира. После обрыва связи или сбоя видеокарты эфир продолжается, а не начинается новый.
-- Запись в MKV или MP4, HEVC, частями, отдельные дорожки каналов, метки. **Efirra Moment** — последние минуты экрана по одной клавише.
+- Свои кодировщики NVENC, AMF и Windows, без FFmpeg. Автобитрейт при плохой сети, задержка эфира. После обрыва связи или сбоя видеокарты Efirra продолжает тот же эфир, и задержка не отсчитывается заново.
+- Запись в MKV или MP4, HEVC, частями, отдельные дорожки каналов, метки. Запись, оборванная сбоем, сохраняется до места обрыва. **Efirra Moment** — последние минуты экрана по одной клавише.
 - Проверка перед эфиром: ключи, сеть, микрофон, звук и диск за полминуты.
 
 **Сцены и источники**
-- Один источник «Захват» для игры без внедрения в процесс, окна и монитора; звук программы в микшере сам идёт за захватом; камера, картинки и GIF, слайд-шоу, видео и списки видео, страницы, текст, чат в кадре.
+- Один источник «Захват» для игры без внедрения в процесс, окна и монитора; звук программы в микшере сам идёт за захватом; камера (закрыл глазик, и она выключилась совсем), картинки и GIF, слайд-шоу, видео и списки видео, страницы, текст, чат в кадре.
 - Группы, сцена в сцене, режим студии, мультивью (лишние сцены убираются правой кнопкой), переходы, в том числе роликом с прозрачностью.
 - Виртуальная камера для Discord и Zoom: показывает эфир или свою сцену, например только веб-камеру на весь кадр.
 - Эффекты: хромакей, маски, скругление и рамка, таблицы цвета, задержка картинки. Обрезка прямо в кадре с зажатым Alt.
@@ -148,7 +151,7 @@ A streaming and recording app for Windows: everything OBS does, plus a shared ch
 
 ### Why another streaming app
 
-- **Easy on your computer.** The frame stays on the GPU from capture to encoder, pages in inactive scenes go to sleep, and the app itself takes 32 MB against 461 MB for OBS.
+- **Easy on your computer.** The frame stays on the GPU from capture to encoder, pages in inactive scenes go to sleep, and the app itself takes 43 MB against 588 MB for OBS.
 - **Everything you need is built in.** Several platforms at once, a shared chat, alerts, privacy protection in the frame, a virtual microphone with filters — no plugins or extra apps.
 - **Move from OBS in a couple of minutes.** Scenes, sources, filters, transitions, browser docks and settings are imported. The import window shows in advance what will not carry over and why.
 - **Looks the way you want.** Thirteen ready styles, and your own comes from the settings, from an AI in plain words, or from a mod.
@@ -156,20 +159,23 @@ A streaming and recording app for Windows: everything OBS does, plus a shared ch
 
 ### Compared with OBS
 
-Measured on 18 November 2026, Efirra 0.6.4 and OBS 32.1.2 on the same laptop (Intel i5-10500H, RTX 3050 Laptop, 1080p 120 Hz monitor). Both apps with clean settings, a 1920×1080 60 fps frame, NVENC recording at 6000 kbps, the same scene. CPU is the whole app with its browser, as a share of all cores, like in Task Manager.
+Measured on 22 December 2026, Efirra 0.11.3 and OBS 33.0.3 on the same laptop (Intel i5-10500H, RTX 3050 Laptop, 1080p 120 Hz monitor). Both apps with clean settings, a 1920×1080 60 fps frame, NVENC recording at 6000 kbps, the same scene. CPU is the whole app with its browser, as a share of all cores, like in Task Manager.
 
 | Scene | CPU, Efirra / OBS | Private memory, Efirra / OBS |
 |---|---|---|
-| Open, nothing recorded | 0.4% / 0.5% | 293 / 203 MB |
-| Recording: screen and a caption | **0.6% / 1.0%** | 558 / 528 MB |
-| Typical stream: screen, caption, 3 widgets | 1.3% / 1.1% | **771 / 820 MB** |
-| 8 widgets with constant animation | 8.5% / 8.5% | **926 / 1050 MB** |
-| App size | **32 / 461 MB** | |
+| Open, nothing recorded | 0.5% / 0.5% | 349 / 188 MB |
+| Recording: screen and a caption | 0.7% / 0.9% | 599 / 502 MB |
+| Typical stream: screen, caption, 3 widgets | 1.1% / 1.0% | **792 / 866 MB** |
+| 8 widgets with constant animation | 9.5% / 9.6% | **956 / 1096 MB** |
+| The same 8 widgets, not on air | 0.9% / 1.1% | **784 / 856 MB** |
+| App size | **43 / 588 MB** | |
 
-- The graphics card is less busy: 27% against 38% on a typical scene, 24% against 28% on the animated one.
+- CPU use is on a par. Without widgets OBS takes less memory: the Efirra interface is a page and needs its own browser. With widgets Efirra takes less.
+- The graphics card is equally busy on a typical scene, about 30%. On the animated one Efirra uses less: 27% against 31%.
+- Neither app dropped a frame during the measurement.
 - Widgets in scenes that are not on air go to sleep in Efirra and cost almost nothing.
 - Pages draw exactly 60 frames per second, as the stream needs, even on a 120 Hz or faster monitor.
-- Differences of a few tenths of a percent are within run-to-run spread: the same build varies by ±0.3%.
+- Differences of a few tenths of a percent are within run-to-run spread: the same build varies by ±0.3%, and up to ±0.5% on the animated scene.
 - These are numbers from one computer. AMD and Intel graphics cards may differ.
 
 ### Features
@@ -179,12 +185,12 @@ Measured on 18 November 2026, Efirra 0.6.4 and OBS 32.1.2 on the same laptop (In
 - Sign in with the platform instead of copying the key. Keys are kept in the protected Windows store. All sign-ins live on one Connections tab.
 - The **Stream info** panel: title, category and tags on Twitch and VK Video Live at once, without their sites. Category search shows the cover and how many people are watching it now.
 - **Stream start notifications**: a frame, the title and links go to your Telegram and your Discord server. They use your own bot and webhook, with no server of ours.
-- Its own NVENC, AMF and Windows encoders, no FFmpeg. Automatic bitrate on a bad network, stream delay. After a lost connection or a GPU reset the stream continues instead of starting a new one.
-- Recording to MKV or MP4, HEVC, split files, separate channel tracks, markers. **Efirra Moment** saves the last minutes of the screen with one key.
+- Its own NVENC, AMF and Windows encoders, no FFmpeg. Automatic bitrate on a bad network, stream delay. After a lost connection or a GPU reset Efirra continues the same stream, and the delay does not start over.
+- Recording to MKV or MP4, HEVC, split files, separate channel tracks, markers. A recording cut off by a crash is kept up to that point. **Efirra Moment** saves the last minutes of the screen with one key.
 - A pre-stream check: keys, network, microphone, sound and disk in half a minute.
 
 **Scenes and sources**
-- One Capture source for a game without injection, a window or a monitor; the sound of the app in the mixer follows the capture; camera, images and GIFs, slideshows, videos and playlists, pages, text, chat in the frame.
+- One Capture source for a game without injection, a window or a monitor; the sound of the app in the mixer follows the capture; camera (close its eye icon and it switches off completely), images and GIFs, slideshows, videos and playlists, pages, text, chat in the frame.
 - Groups, scene in a scene, studio mode, multiview (right-click removes scenes you do not need), transitions including a stinger with transparency.
 - A virtual camera for Discord and Zoom: it shows the stream or a scene of its own, say just the webcam on the whole frame.
 - Effects: chroma key, masks, rounded corners and borders, color tables, picture delay. Cropping right in the frame with Alt held.
