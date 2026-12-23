@@ -127,13 +127,25 @@ Efirra развивается быстро: новая версия выходи
 
 Полный список того, куда и зачем ходит программа, где лежат ключи и что пишется в журналы, — в документации: «Справка → Документация → Вывод и защита → Приватность и сеть». Коротко:
 
-- **Телеметрии, рекламы и своего сервера нет.** Программа ходит только туда, что вы включили сами: на площадки, в GitHub за обновлениями и модами, к сайтам ваших страниц. Подбор битрейта по кнопке отправляет нули на `speed.cloudflare.com`.
+- **Телеметрии, рекламы и своего сервера нет.** Сама программа только проверяет обновления на GitHub при запуске. Всё остальное включаете вы: площадки, чат, моды, сайты ваших страниц, уведомления в Telegram и Discord. Подбор битрейта и проверка перед эфиром по кнопке отправляют нули на `speed.cloudflare.com`.
 - **Ключи эфира и входы на площадки** — только в хранилище Windows (Диспетчер учётных данных, записи `Efirra/…`) и идут напрямую на площадки. В профилях и настройках их нет.
-- **Журналы** лежат рядом с программой, без ключей, токенов и заголовков окон, и сами никуда не отправляются.
+- **Журналы** лежат в папке `data` рядом с программой, без ключей, токенов и заголовков окон, и сами никуда не отправляются.
 - **Обновления подписаны** ключом ed25519, который хранится у разработчика, а не на GitHub. Программа проверяет подпись описания выпуска, а затем сумму SHA-256 скачанного архива: подменённый файл не установится.
 - **Галочку «Проверен» и отметку «Официальный»** у модов подтверждает отдельная подпись разработчика: подделать её в каталоге нельзя, даже получив доступ к репозиторию модов.
 - **Скрипты модов** работают в песочнице Lua без файлов, сети и ключей, только с разрешениями, которые вы дали. Время каждого вызова ограничено и внутри `pcall` и сопрограмм, память — 32 МБ, слишком дорогие шаблоны строк не запускаются.
 - **Панели модов** открываются в своём браузере, без ваших входов на сайты. Работает только код самой страницы (ни чужих скриптов, ни `eval`), сеть — только `https`, а `127.0.0.1` и устройства домашней сети им недоступны.
+
+## Почему исходный код закрыт
+
+Efirra делает один человек, в неё вложены месяцы работы. Если открыть код, программу можно за вечер пересобрать под другим именем. Лицензия может это запретить, но сама копии не найдёт, а мне хочется тратить время на программу, а не на их поиск. Поэтому код закрыт. Сама Efirra при этом бесплатная.
+
+Закрытой программе верят меньше, и это понятно. Вот что можно проверить без исходников:
+
+- **Куда ходит программа.** Адреса перечислены в документации, в разделе «Приватность и сеть». Уведомления о начале эфира в Telegram и Discord — по желанию: вы сами подключаете своего бота или свой канал, и сообщение уходит с вашего компьютера прямо туда (`api.telegram.org`, `discord.com`). Разработчику оно не приходит. Сверить можно любым монитором сети. Учтите, что WebView2, браузер Microsoft, на котором работает окно программы, может обращаться к серверам Microsoft сам.
+- **Где лежат ключи.** Записи `Efirra/…` видны в Диспетчере учётных данных Windows, а журналы — обычные текстовые файлы, их можно открыть и прочитать.
+- **Моды.** Их код открыт: он лежит в [репозитории модов](https://github.com/Baamich/Efirra-mods).
+
+Остались сомнения — спросите в [Issues](https://github.com/Baamich/Efirra-releases/issues).
 
 ## Лицензии
 
@@ -264,19 +276,31 @@ Efirra moves fast: a new version comes out every few days, and the changes are i
 - stream title and category for YouTube and PartyWatcher (Twitch and VK are already there);
 - more testing on AMD and Intel graphics cards.
 
-This is an early version, tested mainly on Windows 10 with an NVIDIA graphics card. If something does not work, attach the file from Help → Open the logs folder to an [issue](https://github.com/Baamich/Efirra-releases/issues).
+This is an early version, tested mainly on Windows 10 with an NVIDIA graphics card. If something does not work, attach the file from Help → Open logs folder to an [issue](https://github.com/Baamich/Efirra-releases/issues).
 
 ### Privacy and security
 
 The full list of where the app connects and why, where keys are kept and what goes into the logs is in the documentation: Help → Documentation → Output and protection → Privacy and network. In short:
 
-- **No telemetry, no ads and no server of our own.** The app connects only where you turned it on: to platforms, to GitHub for updates and mods, to the sites of your pages. Find a bitrate sends zeros to `speed.cloudflare.com`, only on the button.
+- **No telemetry, no ads and no server of our own.** On its own the app only checks GitHub for updates at startup. Everything else is turned on by you: platforms, chat, mods, the sites of your pages, notifications in Telegram and Discord. Find a bitrate and Pre-stream check send zeros to `speed.cloudflare.com`, only on the button.
 - **Stream keys and platform sign-ins** stay in the Windows store (Credential Manager, entries `Efirra/…`) and go straight to the platforms. They are not in profiles or settings.
-- **Logs** stay next to the program, without keys, tokens or window titles, and are never sent anywhere by themselves.
+- **Logs** stay in the `data` folder next to the program, without keys, tokens or window titles, and are never sent anywhere by themselves.
 - **Updates are signed** with an ed25519 key that the developer keeps, not GitHub. The app checks the signature of the release description and then the SHA-256 of the downloaded archive: a swapped file will not install.
 - **The Checked and Official marks** of mods are confirmed by a separate signature of the developer: they cannot be faked in the catalog, even with access to the mods repository.
 - **Mod scripts** run in a Lua sandbox with no files, network or keys, and only with the permissions you gave. Each call's time is limited inside `pcall` and coroutines too, memory is capped at 32 MB, and string patterns that are too expensive do not run.
 - **Mod panels** open in their own browser, without your site sign-ins. Only the page's own code runs (no scripts from elsewhere, no `eval`), the network is `https` only, and `127.0.0.1` and home network devices are closed to them.
+
+### Why the source code is closed
+
+Efirra is made by one person, and months of work have gone into it. With the code open, the app could be rebuilt under another name in an evening. A license can forbid that, but it will not find the copies, and I would rather spend my time on the app than on looking for them. So the code is closed. Efirra itself is free.
+
+A closed app is harder to trust, and that is fair. Here is what you can check without the source:
+
+- **Where the app connects.** The addresses are listed in the documentation, under Privacy and network. Stream start notifications for Telegram and Discord are optional: you connect your own bot or your own channel, and the message goes from your computer straight there (`api.telegram.org`, `discord.com`). The developer does not receive it. You can compare the list with any network monitor. Keep in mind that WebView2, the Microsoft browser the app window runs on, may contact Microsoft servers on its own.
+- **Where keys are kept.** The `Efirra/…` entries are visible in Windows Credential Manager, and the logs are plain text files you can open and read.
+- **Mods.** Their code is open: it is in the [mods repository](https://github.com/Baamich/Efirra-mods).
+
+Still have doubts? Ask in [Issues](https://github.com/Baamich/Efirra-releases/issues).
 
 ### Licenses
 
