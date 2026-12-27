@@ -38,7 +38,7 @@
 ## Что умеет
 
 **Эфир и запись**
-- Twitch, YouTube, VK Видео Live, PartyWatcher и свой сервер — одновременно; каждую площадку можно запустить и остановить отдельно. Другие площадки, например Kick, подключаются как свой сервер: адрес и ключ.
+- Twitch, YouTube, VK Видео Live и свой сервер — одновременно; каждую площадку можно запустить и остановить отдельно. Другие площадки, например Kick, подключаются как свой сервер: адрес и ключ.
 - Вход через площадку вместо копирования ключа. Ключи хранятся в защищённом хранилище Windows. Все входы — на одной вкладке «Подключения».
 - Панель **Об эфире**: название, категория и метки сразу на Twitch и VK Видео Live, без их сайтов. В поиске категории видны обложка и сколько человек её сейчас смотрит.
 - **Уведомления о начале эфира**: кадр, название и ссылки уходят в твой Telegram и на сервер Discord. Через твоего бота и вебхук, без нашего сервера.
@@ -66,7 +66,7 @@
 ![Конструктор событий: правило «рейд от 10 зрителей»](images/ru/panel-events.webp)
 
 **Чат**
-- Общий чат Twitch, YouTube, VK Видео Live и PartyWatcher в одной панели и в кадре, со смайлами. Можно разделить: сверху события (подписки, рейды, биты, награды), снизу зрители.
+- Общий чат Twitch, YouTube и VK Видео Live в одной панели и в кадре, со смайлами. Можно разделить: сверху события (подписки, рейды, биты, награды), снизу зрители.
 - Команды в чате без Streamer.bot: скрипт отвечает на `!тг` ссылкой прямо в чат VK или Twitch. Одно сообщение во все чаты сразу — из панели «Об эфире».
 - Страницы-виджеты получают общий чат и громкость канала микшера: свой чат в кадре и полоски под музыку без отдельных программ.
 
@@ -118,7 +118,7 @@
 
 Efirra развивается быстро: новая версия выходит раз в несколько дней, список изменений — в «Справка → Что нового» и в [выпусках](https://github.com/Baamich/Efirra-releases/releases). Сейчас в работе:
 
-- название и категория эфира для YouTube и PartyWatcher (Twitch и VK уже есть);
+- название и категория эфира для YouTube (Twitch и VK уже есть);
 - больше проверки на видеокартах AMD и Intel.
 
 Это ранняя версия. Основная проверка идёт на Windows 10 с видеокартой NVIDIA. Если что-то не работает, приложите файл из «Справка → Открыть папку с логами» к [issue](https://github.com/Baamich/Efirra-releases/issues).
@@ -193,7 +193,7 @@ Measured on 22 December 2026, Efirra 0.11.3 and OBS 33.0.3 on the same laptop (I
 ### Features
 
 **Streaming and recording**
-- Twitch, YouTube, VK Video Live, PartyWatcher and your own server at the same time; each platform starts and stops on its own. Other platforms, such as Kick, connect as your own server: an address and a key.
+- Twitch, YouTube, VK Video Live and your own server at the same time; each platform starts and stops on its own. Other platforms, such as Kick, connect as your own server: an address and a key.
 - Sign in with the platform instead of copying the key. Keys are kept in the protected Windows store. All sign-ins live on one Connections tab.
 - The **Stream info** panel: title, category and tags on Twitch and VK Video Live at once, without their sites. Category search shows the cover and how many people are watching it now.
 - **Stream start notifications**: a frame, the title and links go to your Telegram and your Discord server. They use your own bot and webhook, with no server of ours.
@@ -221,7 +221,7 @@ Measured on 22 December 2026, Efirra 0.11.3 and OBS 33.0.3 on the same laptop (I
 ![Event builder: a rule for a raid of 10 viewers or more](images/en/panel-events.webp)
 
 **Chat**
-- A shared chat of Twitch, YouTube, VK Video Live and PartyWatcher in one panel and in the frame, with emotes. It can be split: events (subs, raids, bits, rewards) on top, viewers below.
+- A shared chat of Twitch, YouTube and VK Video Live in one panel and in the frame, with emotes. It can be split: events (subs, raids, bits, rewards) on top, viewers below.
 - Chat commands without Streamer.bot: a script answers `!tg` with a link right in the VK or Twitch chat. One message to every chat at once from the Stream info panel.
 - Widget pages get the shared chat and a mixer channel's volume: your own chat in the frame and music bars without extra programs.
 
@@ -273,7 +273,7 @@ There is no signature, and there will not be one for now. A certificate for a pr
 
 Efirra moves fast: a new version comes out every few days, and the changes are in Help → What's new and in the [releases](https://github.com/Baamich/Efirra-releases/releases). In progress now:
 
-- stream title and category for YouTube and PartyWatcher (Twitch and VK are already there);
+- stream title and category for YouTube (Twitch and VK are already there);
 - more testing on AMD and Intel graphics cards.
 
 This is an early version, tested mainly on Windows 10 with an NVIDIA graphics card. If something does not work, attach the file from Help → Open logs folder to an [issue](https://github.com/Baamich/Efirra-releases/issues).
