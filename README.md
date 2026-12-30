@@ -43,6 +43,7 @@
 - Панель **Об эфире**: название, категория и метки сразу на Twitch и VK Видео Live, без их сайтов. В поиске категории видны обложка и сколько человек её сейчас смотрит.
 - **Уведомления о начале эфира**: кадр, название и ссылки уходят в твой Telegram и на сервер Discord. Через твоего бота и вебхук, без нашего сервера.
 - Свои кодировщики NVENC, AMF и Windows, без FFmpeg. Автобитрейт при плохой сети, задержка эфира. После обрыва связи или сбоя видеокарты Efirra продолжает тот же эфир, и задержка не отсчитывается заново.
+- Перезапуск без нового эфира: площадки остаются на связи, зрители видят заставку. Задержка эфира меняется на ходу.
 - Запись в MKV или MP4, HEVC, частями, отдельные дорожки каналов, метки. Запись, оборванная сбоем, сохраняется до места обрыва. **Efirra Moment** — последние минуты экрана по одной клавише.
 - Проверка перед эфиром: ключи, сеть, микрофон, звук и диск за полминуты.
 
@@ -198,6 +199,7 @@ Measured on 22 December 2026, Efirra 0.11.3 and OBS 33.0.3 on the same laptop (I
 - The **Stream info** panel: title, category and tags on Twitch and VK Video Live at once, without their sites. Category search shows the cover and how many people are watching it now.
 - **Stream start notifications**: a frame, the title and links go to your Telegram and your Discord server. They use your own bot and webhook, with no server of ours.
 - Its own NVENC, AMF and Windows encoders, no FFmpeg. Automatic bitrate on a bad network, stream delay. After a lost connection or a GPU reset Efirra continues the same stream, and the delay does not start over.
+- Restart without a new stream: the platforms stay connected while viewers see a slate. The stream delay can be changed on air.
 - Recording to MKV or MP4, HEVC, split files, separate channel tracks, markers. A recording cut off by a crash is kept up to that point. **Efirra Moment** saves the last minutes of the screen with one key.
 - A pre-stream check: keys, network, microphone, sound and disk in half a minute.
 
